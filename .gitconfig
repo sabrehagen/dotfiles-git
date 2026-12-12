@@ -307,9 +307,6 @@
     clean = "sed -E 's/^Net\\/ThemeName .*/Net\\/ThemeName \"warna\"/'"
     smudge = cat
 
-[diff "vcsh-exclude-gcsf"]
-	textconv = jq 'map(.token |= del(.expires_at))'
-
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
