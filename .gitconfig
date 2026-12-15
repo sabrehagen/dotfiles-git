@@ -286,18 +286,18 @@
     clean = "sed 's/#[0-9a-fA-F]\\{6\\}/#XXXXXX/g'"
     smudge = cat
 
-[diff "vcsh-exclude-nicotine"]
-    textconv = "sed -E -e 's/^history = .*/history = []/' -e 's/^(started_downloads|completed_downloads|downloaded_size|since_timestamp) = .*/\\1 = 0/' -e 's/^chat_room = .*/chat_room = {}/' -e 's/^private_chats = .*/private_chats = []/' -e 's/^users = \\[.*\\]/users = []/' -e 's/^last_tab_id = .*/last_tab_id = hidden/'"
+[diff "vcsh-exclude-i3-gaps-and-separator"]
+    textconv = "sed --regexp-extended --expression 's/^gaps inner .*/gaps inner 0/' --expression 's/^separator_block_width=.*/separator_block_width=13/'"
 
-[filter "vcsh-exclude-nicotine"]
-    clean = "sed -E -e 's/^history = .*/history = []/' -e 's/^(started_downloads|completed_downloads|downloaded_size|since_timestamp) = .*/\\1 = 0/' -e 's/^chat_room = .*/chat_room = {}/' -e 's/^private_chats = .*/private_chats = []/' -e 's/^users = \\[.*\\]/users = []/' -e 's/^last_tab_id = .*/last_tab_id = hidden/'"
+[filter "vcsh-exclude-i3-gaps-and-separator"]
+    clean = "sed --regexp-extended --expression 's/^gaps inner .*/gaps inner 0/' --expression 's/^separator_block_width=.*/separator_block_width=13/'"
     smudge = cat
 
 [diff "vcsh-exclude-ksnip"]
-    textconv = "sed -E -e 's/^LastRectArea=.*/LastRectArea=@Rect(0 0 0 0)/' -e 's/^AnnotatorDockWidgetsState=.*/AnnotatorDockWidgetsState=@ByteArray()/' -e 's/^Position=.*/Position=@Point(0 0)/'"
+    textconv = "sed --regexp-extended --expression 's/^CaptureMode=.*/CaptureMode=0/' --expression 's/^SaveDirectory=.*/SaveDirectory=\\/home\\/jackson\\/pictures/' --expression 's/^LastRectArea=.*/LastRectArea=@Rect(0 0 0 0)/' --expression 's/^AnnotatorDockWidgetsState=.*/AnnotatorDockWidgetsState=@ByteArray()/' --expression 's/^ToolType=.*/ToolType=8/' --expression 's/^Position=.*/Position=@Point(0 0)/' --expression '/^Tool(Color|FillType|Font|ObfuscateFactor|Opacity|ShadowEnabled|TextColor|Width)_[0-9]+=/d'"
 
 [filter "vcsh-exclude-ksnip"]
-    clean = "sed -E -e 's/^LastRectArea=.*/LastRectArea=@Rect(0 0 0 0)/' -e 's/^AnnotatorDockWidgetsState=.*/AnnotatorDockWidgetsState=@ByteArray()/' -e 's/^Position=.*/Position=@Point(0 0)/'"
+    clean = "sed --regexp-extended --expression 's/^CaptureMode=.*/CaptureMode=0/' --expression 's/^SaveDirectory=.*/SaveDirectory=\\/home\\/jackson\\/pictures/' --expression 's/^LastRectArea=.*/LastRectArea=@Rect(0 0 0 0)/' --expression 's/^AnnotatorDockWidgetsState=.*/AnnotatorDockWidgetsState=@ByteArray()/' --expression 's/^ToolType=.*/ToolType=8/' --expression 's/^Position=.*/Position=@Point(0 0)/' --expression '/^Tool(Color|FillType|Font|ObfuscateFactor|Opacity|ShadowEnabled|TextColor|Width)_[0-9]+=/d'"
     smudge = cat
 
 [diff "vcsh-exclude-xsettingsd"]
