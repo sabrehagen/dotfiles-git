@@ -314,6 +314,13 @@
     clean = "sed --regexp-extended --expression 's/\"access_token\":\"[^\"]*\"/\"access_token\":\"expired\"/g' --expression 's/\"expiry\":\"[^\"]*\"/\"expiry\":\"2000-01-01T00:00:00Z\"/g' --expression 's/,\"expires_in\":[0-9]+//g'"
     smudge = cat
 
+[diff "vcsh-exclude-omp"]
+    textconv = "$HOME/.config/scripts/vcsh-filter-omp.py --textconv"
+
+[filter "vcsh-exclude-omp"]
+    clean = "$HOME/.config/scripts/vcsh-filter-omp.py --clean"
+    smudge = cat
+
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
