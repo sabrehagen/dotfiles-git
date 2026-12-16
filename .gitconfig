@@ -315,10 +315,10 @@
     smudge = cat
 
 [diff "vcsh-exclude-omp"]
-    textconv = "$HOME/.config/scripts/vcsh-filter-omp.py --textconv"
+    textconv = "$HOME/.config/vcsh/repo.d/dotfiles-omp.git/info/vcsh-filter-omp.py --textconv"
 
 [filter "vcsh-exclude-omp"]
-    clean = "$HOME/.config/scripts/vcsh-filter-omp.py --clean"
+    clean = "$HOME/.config/vcsh/repo.d/dotfiles-omp.git/info/vcsh-filter-omp.py --clean"
     smudge = cat
 
 [credential "https://github.com"]
