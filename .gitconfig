@@ -280,10 +280,10 @@
     skippedCherryPicks = false
 
 [diff "vcsh-exclude-theme-changes"]
-    textconv = "sed 's/#[0-9a-fA-F]\\{6\\}/#XXXXXX/g'"
+    textconv = "jq --indent 4 'del(.\"workbench.colorCustomizations\", .\"editor.tokenColorCustomizations\")'"
 
 [filter "vcsh-exclude-theme-changes"]
-    clean = "sed 's/#[0-9a-fA-F]\\{6\\}/#XXXXXX/g'"
+    clean = "jq --indent 4 'del(.\"workbench.colorCustomizations\", .\"editor.tokenColorCustomizations\")'"
     smudge = cat
 
 [diff "vcsh-exclude-i3-gaps-and-separator"]
