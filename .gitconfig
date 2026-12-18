@@ -75,7 +75,7 @@
         REPO_URL=\"$REPO\"; \
       fi; \
       REPO_NAME=$(basename \"$REPO_URL\" | sed 's/\\.git$//'); \
-      CLONE_ARGS=\"--depth 1 --single-branch\"; \
+      CLONE_ARGS=\"--filter blob:none\"; \
       while [ $# -gt 1 ]; do \
         CLONE_ARGS=\"$CLONE_ARGS $1\"; \
         shift; \
@@ -83,12 +83,7 @@
       if [ -d \"$REPO_NAME\" ]; then echo \"Already cloned, entering...\"; return; fi; \
       git clone $CLONE_ARGS \"$REPO_URL\" \"$REPO_NAME\" || exit $?; \
       cd \"$REPO_NAME\"; \
-      git remote set-branches origin '*'; \
-      git fetch; \
-      for remote in $(git branch -r | grep -v /HEAD); do git checkout --track $remote >/dev/null 2>&1; done; \
-      MASTER_BRANCH=$(git show-branch origin/main >/dev/null 2>&1 && echo main || echo master); \
-      git checkout $(git master-branch); \
-      git merge $(git master-branch); \
+      for remote in $(git branch --remotes | grep --invert-match /HEAD); do git branch --track ${remote#origin/} $remote >/dev/null 2>&1; done; \
     }; f"
 
     # provide help by listing aliases
