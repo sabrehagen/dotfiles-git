@@ -72,7 +72,7 @@
       if ! printf '%s' \"$REPO\" | grep -q 'github\\.com'; then \
         REPO_URL=\"git@github.com:$REPO\"; \
       else \
-        REPO_URL=\"$REPO\"; \
+        REPO_URL=$(printf '%s' \"$REPO\" | sed --regexp-extended 's|^https?://.*github\\.com/|git@github.com:|'); \
       fi; \
       REPO_NAME=$(basename \"$REPO_URL\" | sed 's/\\.git$//'); \
       CLONE_ARGS=\"--filter blob:none\"; \
