@@ -323,6 +323,13 @@
     clean = "jq 'del(.mainWindowBounds, .mainWindowMaximized)'"
     smudge = cat
 
+[diff "vcsh-exclude-antigravity"]
+    textconv = "jq --compact-output --sort-keys '.token.access_token = \"expired\" | .token.expiry = \"2000-01-01T00:00:00Z\" | del(.tier_display_name)'"
+
+[filter "vcsh-exclude-antigravity"]
+    clean = "jq --compact-output --sort-keys '.token.access_token = \"expired\" | .token.expiry = \"2000-01-01T00:00:00Z\" | del(.tier_display_name)'"
+    smudge = cat
+
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
