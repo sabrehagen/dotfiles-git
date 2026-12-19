@@ -330,6 +330,13 @@
     clean = "jq --compact-output --sort-keys '.token.access_token = \"expired\" | .token.expiry = \"2000-01-01T00:00:00Z\" | del(.tier_display_name)'"
     smudge = cat
 
+[diff "vcsh-exclude-hermes"]
+    textconv = "jq 'del(.updated_at) | (.providers[]? |= (del(.last_refresh, .last_auth_error) | if .tokens then .tokens |= del(.access_token, .expires_in) else . end)) | (.credential_pool[]?[]? |= (del(.request_count, .last_refresh, .expires_at_ms, .last_status, .last_status_at, .last_error_code, .last_error_reason, .last_error_message, .last_error_reset_at) | if .auth_type == \"oauth\" then del(.access_token) else . end))'"
+
+[filter "vcsh-exclude-hermes"]
+    clean = "jq 'del(.updated_at) | (.providers[]? |= (del(.last_refresh, .last_auth_error) | if .tokens then .tokens |= del(.access_token, .expires_in) else . end)) | (.credential_pool[]?[]? |= (del(.request_count, .last_refresh, .expires_at_ms, .last_status, .last_status_at, .last_error_code, .last_error_reason, .last_error_message, .last_error_reset_at) | if .auth_type == \"oauth\" then del(.access_token) else . end))'"
+    smudge = cat
+
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
