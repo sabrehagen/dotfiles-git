@@ -316,6 +316,13 @@
     clean = "$HOME/.config/vcsh/repo.d/dotfiles-omp.git/info/vcsh-filter-omp.py --clean"
     smudge = cat
 
+[diff "vcsh-exclude-t3code-desktop-settings"]
+    textconv = "jq 'del(.mainWindowBounds, .mainWindowMaximized)'"
+
+[filter "vcsh-exclude-t3code-desktop-settings"]
+    clean = "jq 'del(.mainWindowBounds, .mainWindowMaximized)'"
+    smudge = cat
+
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
